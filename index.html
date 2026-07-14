@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="面向中文母语学习者的日语零基础到N3前置交互式思维导图">
+  <title>日本語ゼロからN3前まで｜交互式学习地图</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">あ</span>
+      <div><strong>日本語ゼロからN3前まで</strong><small>日语从零到 N3 前 · 学习地图</small></div>
+    </div>
+    <div class="progress-wrap" aria-label="学习进度">
+      <div class="progress-copy"><span id="progressText">已掌握 0 / 0</span><b id="progressPercent">0%</b></div>
+      <div class="progress-track"><i id="progressBar"></i></div>
+    </div>
+    <button id="themeToggle" class="icon-button" type="button" aria-label="切换深色模式">☾ <span>深色</span></button>
+  </header>
+
+  <section class="toolbar" aria-label="学习工具">
+    <label class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索假名、语法、含义、例句或动词形式…" autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </label>
+    <nav id="levelFilters" class="filter-group" aria-label="等级筛选"></nav>
+    <div class="tool-actions">
+      <button id="expandAll" type="button">展开本模块</button>
+      <button id="collapseAll" type="button">收起本模块</button>
+      <button id="resetView" type="button">重置视图</button>
+      <button id="showPath" class="primary-button" type="button">推荐学习顺序</button>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="map-panel" aria-label="日语学习思维导图">
+      <nav id="breadcrumb" class="breadcrumb" aria-label="当前位置"></nav>
+      <div class="map-heading">
+        <div><span class="eyebrow">LEARNING MAP</span><h1 id="viewTitle">从五十音，到理解日语的思维</h1></div>
+        <div class="view-stats"><p id="resultCount">6 个学习分类</p><p id="moduleProgress"></p></div>
+      </div>
+      <div id="mindMap" class="mind-map"></div>
+      <div id="emptyState" class="empty-state" hidden><b>没有找到匹配内容</b><span>换一个关键词或选择“全部”试试。</span></div>
+    </section>
+
+    <aside id="detailPanel" class="detail-panel" aria-live="polite" aria-label="知识点详情">
+      <button id="closeDetail" class="detail-close" type="button" aria-label="关闭知识点详情">×</button>
+      <div id="detailContent"></div>
+    </aside>
+  </main>
+
+  <dialog id="pathDialog" class="path-dialog">
+    <button class="dialog-close" type="button" aria-label="关闭">×</button>
+    <span class="eyebrow">RECOMMENDED PATH</span>
+    <h2>推荐学习顺序</h2>
+    <p>先查看首页完整五十音图，再从句子结构开始逐步学习。点击任一步即可定位对应区域或模块。</p>
+    <ol id="pathList"></ol>
+  </dialog>
+
+  <noscript>本网站需要启用 JavaScript 才能使用思维导图交互。</noscript>
+  <script src="data.js"></script>
+  <script src="conjugation-data.js"></script>
+  <script src="particle-data.js"></script>
+  <script src="state-expression-data.js"></script>
+  <script src="sentence-structure-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
