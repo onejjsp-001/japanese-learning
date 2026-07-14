@@ -404,10 +404,11 @@ rt { font-size: .55em; color: var(--muted); }.mistake { line-height: 1.8; font-s
   .module-layout.catalog-collapsed .particle-learning-module > .particle-module-intro,
   .module-layout.catalog-collapsed .particle-learning-module > .particle-module-search,
   .module-layout.catalog-collapsed .particle-learning-module > .particle-navigation { display: block; }
-  .particle-navigation { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
-  .particle-nav-section { flex: 0 0 285px; align-self: flex-start; max-height: 360px; overflow-y: auto; scroll-snap-align: start; }
+  /* 手机端与动词模块一致：目录纵向排列，组内使用双列按钮。 */
+  .particle-navigation { display: grid; gap: 14px; overflow: visible; padding-bottom: 0; scroll-snap-type: none; }
+  .particle-nav-section { width: 100%; flex: none; align-self: stretch; max-height: none; overflow: hidden; scroll-snap-align: none; }
   .particle-nav-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .particle-special-nav { flex-basis: 285px; grid-template-columns: 1fr 1fr; }
+  .particle-special-nav { flex-basis: auto; grid-template-columns: 1fr 1fr; }
   .particle-core-image > div { grid-template-columns: 1fr; gap: 8px; }.particle-core-image i { white-space: normal; }.particle-core-image i::before { content: "↓ "; }.particle-core-image em { display: inline; margin-left: 5px; }
   .particle-comparison-grid, .particle-search-results { grid-template-columns: 1fr; }
   .particle-minimal-pair { grid-template-columns: 1fr; }
@@ -568,8 +569,10 @@ rt { font-size: .55em; color: var(--muted); }.mistake { line-height: 1.8; font-s
   .module-layout.catalog-collapsed .state-learning-module > .state-module-intro,
   .module-layout.catalog-collapsed .state-learning-module > .state-module-search,
   .module-layout.catalog-collapsed .state-learning-module > .state-navigation { display: block; }
-  .state-navigation { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 7px; scroll-snap-type: x proximity; }
-  .state-nav-group { flex: 0 0 275px; scroll-snap-align: start; }.state-special-nav { flex-basis: 290px; grid-template-columns: 1fr 1fr; }
+  /* 手机端复用动词模块的纵向分组结构，避免目录横向滚动。 */
+  .state-navigation { display: grid; gap: 14px; overflow: visible; padding-bottom: 0; scroll-snap-type: none; }
+  .state-nav-group { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: none; scroll-snap-align: none; }
+  .state-special-nav { flex-basis: auto; grid-template-columns: 1fr 1fr; }
   .state-five-views { grid-template-columns: 1fr; }.state-five-views article:last-child { grid-column: auto; }
   .state-pair-heading { grid-template-columns: 1fr; }.state-pair-heading i { transform: rotate(90deg); }.state-change-hero > div { grid-template-columns: 1fr; }.state-change-hero i { transform: rotate(90deg); text-align: center; }
   .state-selector { grid-template-columns: 1fr; }.state-timeline { flex-direction: column; }.state-timeline i { transform: rotate(90deg); }.state-timeline span { width: 100%; }
